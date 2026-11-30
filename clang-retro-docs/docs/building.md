@@ -12,7 +12,7 @@ builds the copies in the toolchain package.
 
 ## CI
 
-`.github/workflows/clang-dos-toolchain.yml` builds the clang-dos
+`.github/workflows/clang-retro-toolchain.yml` builds the clang-retro
 toolchain package with each pull request's commit of JWlink and runs its
 smoke test on every target, using dos-sdk's toolchain workflow and the
 prebuilt LLVM tools of clang-retro/llvm.
