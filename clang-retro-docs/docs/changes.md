@@ -15,6 +15,18 @@
   it goes in, so with `-fdata-sections` BSS no longer takes room in a DOS
   `.EXE` or `.COM` file.
 
+## Weak definitions
+
+- **A strong definition replaces a "pick any" COMDAT.** OMF has no weak
+  definitions, so clang writes a weak symbol in a section of its own as a
+  "pick any" COMDAT. When the linker already has a strong ("no match")
+  COMDAT of the same name, it now drops the "pick any" one with no
+  message, as an ELF linker drops a weak definition. Thus a program can
+  replace libc++abi's `operator new` and `operator delete`. The strong
+  definition must come first: a program's objects come before the
+  libraries, so this is the usual order. A strong COMDAT after a "pick
+  any" one is still an error.
+
 ## 16-bit Windows
 
 - **Only the modules that are used.** An NE file's module reference table

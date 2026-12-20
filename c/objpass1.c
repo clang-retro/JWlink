@@ -1015,6 +1015,14 @@ void CheckComdatSym( symbol *sym, sym_info flags )
     sym_info    symflags;
 
     symflags = sym->info & SYM_CDAT_SEL_MASK;
+    /* clang-retro: OMF has no weak definitions, so clang writes a weak
+     * symbol as a "pick any" comdat. When the symbol already has a strong
+     * ("no match") definition, the strong one stays and the new comdat is
+     * dropped without a message, as an ELF linker drops a weak definition.
+     * Example: a program's own operator new and the one of libc++abi. */
+    if( symflags == SYM_CDAT_SEL_NODUP && flags == SYM_CDAT_SEL_ANY ) {
+        return;
+    }
     if( flags == SYM_CDAT_SEL_NODUP || symflags == SYM_CDAT_SEL_NODUP ) {
         symflags = SYM_CDAT_SEL_NODUP;
     } else {
